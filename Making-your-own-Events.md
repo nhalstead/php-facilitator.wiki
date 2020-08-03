@@ -4,20 +4,20 @@ Events are the Objects contain all of the information to get the payload, the ur
 ## Making your own Event
 To make your own event with ease and simplicity as well as following the other built-in events, Make a new class the `extends Event` and `implements EventImp` then you are done. If you wish to have a Base Payload (the default values set for `$this->payload`) then create a new construct function calling the parent construct function as seen below. Keep in mind that most of the time you are passing a full url to the class BUT if you want to get creative and make it so you just pass a key and it will formulate the URL you can do that as well in the constructor function as you will see below in example 2.
 
-Now that you have your own Event you can add extra parts to it such as a custom functions to toggle values such as Text to Speech.
+Now that you have your own Event you can add extra parts to it such as a custom function to toggle values such as Text to Speech.
 
 ### Example 1
 ```php
 <?php
 
-use nhalstead\Request\Event;
-use nhalstead\Interfaces\EventImp;
+use nhalstead\Facilitator\Request\Event;
+use nhalstead\Facilitator\Interfaces\EventInterface;
 
 /**
  * Custom Event
  *
  */
-class CustomEvent extends Event implements EventImp {
+class CustomEvent extends Event implements EventInterface {
 
   /**
    * Default Payload
@@ -64,14 +64,14 @@ class CustomEvent extends Event implements EventImp {
 ```php
 <?php
 
-use nhalstead\Request\Event;
-use nhalstead\Interfaces\EventImp;
+use nhalstead\Facilitator\Request\Event;
+use nhalstead\Facilitator\Interfaces\EventInterface;
 
 /**
  * Custom Event
  *
  */
-class CustomEventTwo extends Event implements EventImp {
+class CustomEventTwo extends Event implements EventInterface {
 
   /**
    * Default Payload
@@ -118,8 +118,10 @@ class CustomEventTwo extends Event implements EventImp {
 New Event in use:
 ```php
 <?php
-use nhalstead\WebhookCoordinator;
+
 require_once("CustomEvent.php"); // Load the Custom Event
+
+use nhalstead\Facilitator\Facilitator;
 
 $e = new CustomEvent("https://gittesting.requestcatcher.com/webhooks/publish/myS3cr3tc0d3");
 $e->message("Message")->tts_toggle();
