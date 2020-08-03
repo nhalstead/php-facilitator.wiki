@@ -1,6 +1,6 @@
 <img src="https://img.icons8.com/cotton/128/000000/gps-searching.png">
 
-# Welcome to the Webhook Coordinator Wiki!
+# Welcome to the PHP Webhook Facilitator Wiki!
 
 
 Not sure what I should put on this page but in the Wiki you will find all of the
